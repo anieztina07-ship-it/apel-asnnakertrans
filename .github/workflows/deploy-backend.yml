@@ -1,0 +1,26 @@
+name: Deploy backend ke Apps Script
+
+on:
+  push:
+    branches: [main]
+    paths: ['backend/**']
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Pasang clasp
+        run: npm install -g @google/clasp
+      - name: Login clasp
+        run: echo '${{ secrets.CLASPRC_JSON }}' > ~/.clasprc.json
+      - name: Tulis .clasp.json
+        run: echo '{"scriptId":"${{ secrets.SCRIPT_ID }}","rootDir":"backend"}' > .clasp.json
+      - name: Push kode
+        run: clasp push --force
+      - name: Perbarui deployment yang sama (URL tidak berubah)
+        run: clasp deploy --deploymentId "${{ secrets.DEPLOYMENT_ID }}" --description "GitHub ${{ github.sha }}"
