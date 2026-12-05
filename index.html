@@ -1153,7 +1153,7 @@ function lgPilihPeran(j){window._lgJenis=j;try{hideLoginErr();}catch(e){}_lgJeni
 <svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.1-5.9M9.9 5.2A10.9 10.9 0 0 1 12 5c7 0 11 7 11 7a18.6 18.6 0 0 1-2.2 3.2M14.1 14.1a3 3 0 1 1-4.2-4.2M1 1l22 22"/></svg>
 </button></div></div>
 <button class="btn btn-gold btn-full btn-lg lg-btn" onclick="doLogin()">Login</button>
-<div class="lg-foot"><span>Created By JUSWAY, S.TP</span><span>v9.13</span></div>
+<div class="lg-foot"><span>Created By JUSWAY, S.TP</span><span>v9.14</span></div>
 </div>
 </section>
 </div>
@@ -6659,11 +6659,14 @@ function pdFormOpd(i){
 var o=(i===undefined)?null:_opdRows[i];
 var baru=!o;
 _pdModal('<div class="mo-hdr"><div class="mo-title">'+(baru?'➕ Tambah OPD Baru':'✏️ Ubah OPD')+'</div><button class="mo-x" onclick="closeMo(\'moPdDyn\')">✕</button></div><div class="mo-body">'+
-'<div class="fg"><label class="fl">Kode OPD'+(baru?' (otomatis)':'')+'</label><input id="pf-kode" class="fc" '+(baru?'oninput="pdSinkronUser()" placeholder="kosongkan = otomatis (OPD001, OPD002, ...)"':'disabled')+' value="'+esc(o?o.kode:'')+'" style="text-transform:uppercase"></div>'+
-'<div class="fg"><label class="fl">Nama OPD *</label><input id="pf-nama" class="fc" placeholder="mis. Dinas Kesehatan" value="'+esc(o?o.nama:'')+'"></div>'+
-'<div class="fg"><label class="fl">Nama Singkat</label><input id="pf-singkat" class="fc" placeholder="mis. Dinkes" value="'+esc(o?o.singkat:'')+'"></div>'+
+'<div class="fg"><label class="fl">Nama OPD *</label><input id="pf-nama" class="fc" placeholder="mis. Dinas Tenaga Kerja dan Transmigrasi" '+(baru?'oninput="pdKodePratinjau()" ':'')+'value="'+esc(o?o.nama:'')+'"></div>'+
+'<div class="fg"><label class="fl">Nama Singkat</label><input id="pf-singkat" class="fc" placeholder="mis. Transnaker" '+(baru?'oninput="pdKodePratinjau()" ':'')+'value="'+esc(o?o.singkat:'')+'"></div>'+
+'<div class="fg"><label class="fl">Kode OPD '+(baru?'<span style="font-weight:500;color:var(--g500);text-transform:none;letter-spacing:0">— dibuat otomatis, tidak dapat diubah</span>':'')+'</label>'+
+'<div style="position:relative"><input id="pf-kode" class="fc" readonly tabindex="-1" '+(baru?'placeholder="Terisi otomatis dari nama OPD"':'')+' value="'+esc(o?o.kode:'')+'" style="pointer-events:none;cursor:not-allowed;background:var(--g100,#f1f5f9);color:var(--g700,#334155);font-family:var(--mono);font-weight:700;letter-spacing:.3px;padding-right:38px;text-transform:uppercase">'+
+'<span aria-hidden="true" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.55">🔒</span></div>'+
+(baru?'<div style="font-size:11px;color:var(--g500);margin-top:4px;line-height:1.5">Dibentuk dari <b>Nama Singkat</b> (bila diisi) atau Nama OPD, berawalan <b>OPD_</b>. Contoh: Transnaker &rarr; <b>OPD_TRANSNAKER</b>. Nama panjang disingkat menjadi akronim; isi Nama Singkat untuk kode yang lebih jelas.</div>':'')+'</div>'+
 (baru?'<div class="hint hint-blue" style="margin:8px 0">Sistem otomatis membuat spreadsheet &amp; folder foto khusus OPD ini, serta akun <b>Admin OPD</b> berikut. Username &amp; password terisi otomatis (boleh Anda ubah) dan bisa dilihat kembali lewat tombol 🔑 Password.</div>'+
-'<div class="fg"><label class="fl">Username Admin OPD</label><input id="pf-aun" class="fc" placeholder="otomatis: admin.kode" autocapitalize="none" autocomplete="off" oninput="this.setAttribute(\'data-manual\',\'1\')"></div>'+
+'<div class="fg"><label class="fl">Username Admin OPD</label><input id="pf-aun" class="fc" placeholder="otomatis: admin.namaopd" autocapitalize="none" autocomplete="off" oninput="this.setAttribute(\'data-manual\',\'1\')"></div>'+
 '<div class="fg"><label class="fl">Nama Admin OPD</label><input id="pf-anama" class="fc" placeholder="mis. Operator Dinas Kesehatan"></div>'+
 '<div class="fg"><label class="fl">Password Admin OPD (min. 8 karakter)</label><div style="display:flex;gap:7px"><input id="pf-apw" class="fc" type="text" autocomplete="off" value="'+esc(_pdPwAcak())+'"><button type="button" class="btn btn-ghost btn-sm" onclick="document.getElementById(\'pf-apw\').value=_pdPwAcak()">🎲 Acak</button></div></div>':
 '<div class="fg"><label class="fl">Status</label><select id="pf-status" class="fc"><option value="AKTIF"'+(o.status==='AKTIF'?' selected':'')+'>AKTIF</option><option value="NONAKTIF"'+(o.status==='NONAKTIF'?' selected':'')+'>NONAKTIF (login & absen OPD ditutup)</option><option value="MENUNGGU"'+(o.status==='MENUNGGU'?' selected':'')+'>MENUNGGU AKTIVASI (Admin OPD yang mengaktifkan)</option></select></div>')+
@@ -6674,7 +6677,7 @@ function pdSimpanOpd(i){
 var btn=document.getElementById('pf-simpan'); btn.disabled=true; btn.textContent='Menyimpan...';
 var fin=function(){ btn.disabled=false; btn.textContent='💾 Simpan'; };
 if(i<0){
-var d={kode:(document.getElementById('pf-kode').value||'').trim(),nama:document.getElementById('pf-nama').value,singkat:document.getElementById('pf-singkat').value,adminUsername:document.getElementById('pf-aun').value,adminNama:document.getElementById('pf-anama').value,adminPassword:document.getElementById('pf-apw').value};
+var d={kode:'',kodeOtomatis:true,nama:document.getElementById('pf-nama').value,singkat:document.getElementById('pf-singkat').value,adminUsername:document.getElementById('pf-aun').value,adminNama:document.getElementById('pf-anama').value,adminPassword:document.getElementById('pf-apw').value};
 btn.textContent='Membuat spreadsheet & akun... (±10 dtk)';
 gas('pemdaTambahOPD',_token,d).then(function(r){
 fin();
@@ -6871,14 +6874,30 @@ var _pdHasilMassal=[];
 function pdFormMassal(){
 _pdModal('<div class="mo-hdr"><div class="mo-title">📋 Tambah Banyak OPD Sekaligus</div><button class="mo-x" onclick="closeMo(\'moPdDyn\')">✕</button></div><div class="mo-body">'+
 '<div class="hint hint-blue" style="margin-bottom:8px">Tulis <b>satu OPD per baris</b>. Format: <code>KODE;Nama OPD</code> atau cukup <code>Nama OPD</code> (kode dibuat otomatis).<br>Setiap OPD otomatis mendapat spreadsheet, folder foto, dan akun admin (<code>admin.kode</code> + password acak).</div>'+
-'<textarea id="pm-teks" class="fc" rows="10" placeholder="DINKES;Dinas Kesehatan&#10;DISDIK;Dinas Pendidikan dan Kebudayaan&#10;Badan Kepegawaian dan Pengembangan Sumber Daya Manusia" style="font-family:var(--mono);font-size:12px"></textarea>'+
+'<textarea id="pm-teks" class="fc" rows="10" placeholder="Dinas Kesehatan&#10;Dinas Pendidikan dan Kebudayaan&#10;(kode otomatis OPD_KESEHATAN dst. Atau tulis sendiri: KODE;Nama OPD)" style="font-family:var(--mono);font-size:12px"></textarea>'+
 '<div id="pm-prog" style="margin-top:9px;font-size:12px"></div><div id="pm-hasil"></div></div>'+
 '<div class="mo-foot"><button class="btn btn-ghost btn-sm" onclick="closeMo(\'moPdDyn\')">Tutup</button><button class="btn btn-gold btn-sm" id="pm-go" onclick="pdJalankanMassal()">🚀 Buat Semua</button></div>',640);
 }
-function _pdKodeDari(nama){
-var stop={dan:1,di:1,ke:1,dari:1,yang:1,serta:1,atau:1,pada:1,untuk:1};
-var k=String(nama).split(/\s+/).filter(function(w){return w&&!stop[w.toLowerCase()];}).map(function(w){return w.charAt(0);}).join('').toUpperCase().replace(/[^A-Z0-9]/g,'');
-return (k.length>=2?k:String(nama).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8))||'OPD';
+function _pdKodeDari(nama, singkat, pakai){
+var GENERIK={DINAS:1,BADAN:1,KANTOR:1,BAGIAN:1,BIRO:1}, STOP={DAN:1,DI:1,KE:1,DARI:1,YANG:1,SERTA:1,ATAU:1,PADA:1,UNTUK:1};
+var src=String(singkat||'').trim()||String(nama||'').trim();
+var w=src.toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim().split(' ').filter(Boolean);
+var kata=w.filter(function(x){return !GENERIK[x]&&!STOP[x];});
+if(!kata.length) kata=w.filter(function(x){return !STOP[x];});
+if(!kata.length) return '';
+var j=kata.join('_'), base=j;
+if(j.length>16){ base=(kata.length>1)?kata.map(function(x){return x.charAt(0);}).join('').slice(0,16):j.slice(0,16); }
+var kode='OPD_'+base, k=kode, n=2;
+while(pakai&&pakai[k]){ var suf=String(n); k=kode.slice(0,20-suf.length)+suf; n++; }
+return k;
+}
+function pdKodePratinjau(){
+var kEl=document.getElementById('pf-kode'); if(!kEl) return;
+var pakai={}; (_opdRows||[]).forEach(function(o){ pakai[o.kode]=1; });
+var nm=document.getElementById('pf-nama').value, sg=document.getElementById('pf-singkat').value;
+var kode=_pdKodeDari(nm,sg,pakai); kEl.value=kode;
+var u=document.getElementById('pf-aun');
+if(u&&!u.getAttribute('data-manual')) u.value=kode?('admin.'+kode.replace(/^OPD_/,'').toLowerCase()):'';
 }
 function pdJalankanMassal(){
 var baris=(document.getElementById('pm-teks').value||'').split(/\r?\n/).map(function(s){return s.trim();}).filter(Boolean);
@@ -6887,7 +6906,7 @@ var pakai={}; (_opdRows||[]).forEach(function(o){ pakai[o.kode]=1; });
 var daftar=[];
 baris.forEach(function(b){
 var p=b.split(/[;|\t]/), kode='', nama='';
-if(p.length>=2){ kode=p[0].trim().toUpperCase().replace(/\s+/g,'_'); nama=p.slice(1).join(' ').trim(); } else { nama=b; kode=_pdKodeDari(b); }
+if(p.length>=2){ kode=p[0].trim().toUpperCase().replace(/\s+/g,'_'); nama=p.slice(1).join(' ').trim(); } else { nama=b; kode=_pdKodeDari(b,'',null); }
 if(!nama) return;
 var k=kode, n=2; while(pakai[k]){ k=kode+n; n++; } pakai[k]=1;
 daftar.push({kode:k,nama:nama});
@@ -6898,7 +6917,7 @@ var btn=document.getElementById('pm-go'); btn.disabled=true;
 _pdHasilMassal=[]; var i=0;
 (function next(){
 if(i>=daftar.length){ btn.disabled=false; btn.textContent='Selesai'; pdTampilHasilMassal(); pdLoadOpd(); try{_opdPromise=null;opdMuat();}catch(e){} return; }
-var d=daftar[i], un='admin.'+d.kode.toLowerCase(), pw=_pdPwAcak();
+var d=daftar[i], un='admin.'+d.kode.replace(/^OPD_/,'').toLowerCase(), pw=_pdPwAcak();
 document.getElementById('pm-prog').innerHTML='<div class="loading"><div class="spin"></div>Membuat '+(i+1)+' / '+daftar.length+': '+esc(d.nama)+'...</div>';
 gas('pemdaTambahOPD',_token,{kode:d.kode,nama:d.nama,singkat:d.nama,adminUsername:un,adminNama:'Admin '+d.nama,adminPassword:pw}).then(function(r){
 _pdHasilMassal.push({kode:d.kode,nama:d.nama,un:un,pw:pw,ok:!!(r&&r.success),msg:(r&&r.success)?'OK':_pdMsg(r)}); i++; next();
